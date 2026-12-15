@@ -1,0 +1,30 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check every SKILL.md (frontmatter, name matches folder, under 24 KB) and manifests
+        run: node scripts/validate-skills.mjs .
+      - name: Syntax-check skill scripts
+        run: |
+          for f in skills/*/scripts/*.mjs skills/*/scripts/*.js; do
+            [ -e "$f" ] || continue
+            node --check "$f" && echo "ok  $f"
+          done
+          for f in skills/*/scripts/*.sh; do
+            [ -e "$f" ] || continue
+            sh -n "$f" && echo "ok  $f"
+          done

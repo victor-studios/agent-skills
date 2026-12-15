@@ -1,0 +1,17 @@
+{
+  "name": "site-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Record a smooth scroll-through tour video of a live website from a JSON shot list.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "bin": { "site-film": "./site-film.mjs" },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "smoke": "sh ./smoke-test.sh"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

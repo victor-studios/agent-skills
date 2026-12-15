@@ -1,0 +1,15 @@
+{
+  "name": "victor-studios",
+  "description": "Free agent skills by Victor Studios.",
+  "owner": {
+    "name": "Victor Studios",
+    "url": "https://github.com/victor-studios"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "Free agent skills by Victor Studios: site-film (website tour videos) and more."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+.DS_Store
+*.log
+# films and check frames made while testing
+*.mp4
+*.mov
+*.webm
+*.sheet.jpg
+out/
+.env
+.env.*

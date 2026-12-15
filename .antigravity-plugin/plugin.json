@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-skills",
+  "displayName": "Victor Studios Agent Skills",
+  "description": "Free agent skills by Victor Studios, a design and dev studio. Includes site-film: record a smooth scroll-through tour video of any live website from a JSON shot list.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Victor Studios",
+    "url": "https://github.com/victor-studios"
+  },
+  "homepage": "https://github.com/victor-studios/agent-skills",
+  "repository": "https://github.com/victor-studios/agent-skills",
+  "license": "MIT",
+  "keywords": ["agent-skills", "skills", "video", "playwright"],
+  "suggestedPrompts": [
+    "Record a 30 second scroll-through video of https://example.com",
+    "Make desktop and mobile tour videos of my site on localhost:3000"
+  ]
+}
