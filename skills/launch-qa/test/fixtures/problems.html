@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA fixture</title>
+  <style>
+    body { margin: 0; padding-top: 64px; background: white; color: black; }
+    header { position: fixed; inset: 0 0 auto; height: 40px; background: white; z-index: 2; }
+    [role="banner"] { position: fixed; inset: 24px 0 auto; height: 30px; background: white; z-index: 1; }
+    #wide { width: 2200px; background: gainsboro; }
+    img { width: 32px; height: 32px; }
+    #stuck { margin-top: 1000px; padding: 12px; opacity: 0; }
+    #reveals { opacity: 0; }
+    @media (prefers-color-scheme: dark) {
+      body, header, [role="banner"] { background: #222; color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <header>First header</header>
+  <div role="banner">Second header</div>
+  <main>
+    <h1>QA fixture</h1>
+    <h2></h2>
+    <p id="wide">Lorem ipsum dolor sit amet.</p>
+    <p><a href="/missing">Broken internal link</a></p>
+    <p><a href="#">Placeholder link</a> <a href="">Empty link</a></p>
+    <p><a href="/next">Next page</a></p>
+    <p><a href="/last">Last page</a></p>
+    <img id="no-alt" src="/large.svg">
+    <img id="broken-image" src="/missing-image" alt="Broken fixture image">
+    <p id="stuck">Scroll reveal fixture.</p>
+    <p id="reveals">Content that reveals on scroll.</p>
+    <script>
+      console.error('Fixture console message');
+      const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) entry.target.style.opacity = 1;
+        }
+      });
+      reveal.observe(document.querySelector('#reveals'));
+    </script>
+  </main>
+</body>
+</html>

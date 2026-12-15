@@ -10,7 +10,7 @@ and other agents that read `SKILL.md`.
 | Skill | What it does | Status |
 | --- | --- | --- |
 | [`site-film`](skills/site-film/SKILL.md) | Records a smooth scroll-through tour video (MP4) of any live website from a short JSON shot list: real scrolling, cursor, hovers, clicks and page changes, desktop or mobile, with blank-frame trimming, optional music you supply, and a small upload copy. | Available |
-| `launch-qa` | Pre-launch checks for a website. | Coming soon |
+| [`launch-qa`](skills/launch-qa/SKILL.md) | Pre-launch quality check of any website: layout at 375/768/1280/1920 px, leftover placeholder text, broken links and images, missing alt text, dark-mode contrast, scroll animations that never appear, basic SEO tags and console errors. Writes a Markdown and JSON report with screenshots, and exits non-zero on errors so it can gate CI. | Available |
 
 ## Install
 
@@ -44,6 +44,17 @@ mkdir -p .agents/skills && cp -R /tmp/agent-skills/skills/site-film .agents/skil
 git clone --depth 1 https://github.com/victor-studios/agent-skills
 agy plugin install ./agent-skills
 ```
+
+### launch-qa setup
+
+```sh
+cd skills/launch-qa
+npm install
+npx playwright install chromium
+npm run qa -- https://your-site.example --max-pages 5
+```
+
+The report is written to `launch-qa-report/` (`summary.md`, `report.json` and screenshots).
 
 ### site-film setup
 
